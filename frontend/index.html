@@ -1,0 +1,105 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RAG + RAGAS Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>RAG + RAGAS Interactive Demo</h1>
+        <p>
+          Tweak the context, LLM answer, and ground truth on the left.
+          Click <strong>Evaluate</strong> to see RAGAS scores on the right.
+        </p>
+      </header>
+
+      <main class="grid">
+        <!-- LEFT PANEL: RAG app + tweaks -->
+        <section class="panel left-panel">
+          <h2>RAG Setup & Scenarios</h2>
+
+          <div class="field">
+            <label for="scenario">Scenario</label>
+            <select id="scenario">
+              <option value="baseline">1. Correct context & correct answer</option>
+              <option value="wrong_context">
+                2. Wrong context → answer from wrong context
+              </option>
+              <option value="correct_answer_wrong_context">
+                3. Correct answer but wrong context
+              </option>
+              <option value="no_ground_truth">
+                4. No ground truth (reference not provided)
+              </option>
+            </select>
+            <button id="loadScenarioBtn" class="secondary-btn">
+              Load Scenario
+            </button>
+          </div>
+
+          <div class="field">
+            <label for="question">Question</label>
+            <textarea id="question" rows="2"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="contexts">
+              Retrieved Context(s)
+              <span class="hint">(one context chunk per line)</span>
+            </label>
+            <textarea id="contexts" rows="4"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="answer">LLM Answer</label>
+            <textarea id="answer" rows="3"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="reference">
+              Ground Truth (Reference)
+              <span class="hint">(leave blank for “no ground truth”)</span>
+            </label>
+            <input id="reference" type="text" />
+          </div>
+
+          <div class="actions">
+            <button id="evaluateBtn" class="primary-btn">Evaluate</button>
+            <span id="status" class="status-text"></span>
+          </div>
+
+          <div class="legend">
+            <h3>What you can test</h3>
+            <ul>
+              <li><strong>Wrong context</strong> → Context precision/recall, answer relevancy drop.</li>
+              <li><strong>Wrong answer</strong> → Answer correctness drops.</li>
+              <li>
+                <strong>Remove ground truth</strong> → metrics that depend on reference
+                (e.g., answer correctness, context recall) disappear.
+              </li>
+              <li>
+                Mix in noisy or partially wrong contexts/answers to see nuanced score changes.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- RIGHT PANEL: RAGAS scores -->
+        <section class="panel right-panel">
+          <h2>RAGAS Scores</h2>
+          <div id="scoresContainer" class="scores-container">
+            <p class="placeholder">Run an evaluation to see metrics here.</p>
+          </div>
+
+          <h3>Raw Scores (JSON)</h3>
+          <pre id="scoresJson" class="scores-json">{}</pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
